@@ -15,6 +15,7 @@ Looking for the interactive projects (scrollytelling, explorers, atlases)? They'
 | [![Catalonia's Economy, Sized by 2023 GDP, Not Land](not-by-land-by-gdp/catalonia/catalonia-economy-by-gdp.png)](not-by-land-by-gdp/catalonia) | **[Catalonia's Economy, Sized by 2023 GDP, Not Land](not-by-land-by-gdp/catalonia)**<br>The Barcelonès has 0.5% of Catalonia's land and 35% of its GDP. |
 | [![The Netherlands' Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/netherlands/netherlands-economy-by-gdp.png)](not-by-land-by-gdp/netherlands) | **[The Netherlands' Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/netherlands)**<br>Three provinces make 58% of Dutch GDP. |
 | [![Mainland China's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/china/china-economy-by-gdp.png)](not-by-land-by-gdp/china) | **[Mainland China's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/china)**<br>Xinjiang, Tibet and Qinghai have 37% of the land and 2% of the GDP. |
+| [![Brazil's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/brazil/brazil-economy-by-gdp.png)](not-by-land-by-gdp/brazil) | **[Brazil's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/brazil)**<br>São Paulo, Rio de Janeiro and Minas Gerais make 51% of Brazil's GDP. |
 | [![The Price of AI](price-of-ai/price-of-ai.png)](price-of-ai) | **[The Price of AI](price-of-ai)**<br>GPT-4-level AI is nearly 700x cheaper, while the priciest flagships are only about 2x cheaper. |
 
 ## #30DayMapChallenge

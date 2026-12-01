@@ -13,6 +13,7 @@ One spin-off uses the same grid for votes: [Spain's Congress](spain-seats) gives
 | [![Catalonia's Economy](catalonia/catalonia-economy-by-gdp.png)](catalonia) | **[Catalonia's Economy](catalonia)**<br>42 comarques and Aran, 2023. |
 | [![The Netherlands' Economy](netherlands/netherlands-economy-by-gdp.png)](netherlands) | **[The Netherlands' Economy](netherlands)**<br>12 provinces, 2024. |
 | [![Mainland China's Economy](china/china-economy-by-gdp.png)](china) | **[Mainland China's Economy](china)**<br>31 provinces, 2024. |
+| [![Brazil's Economy](brazil/brazil-economy-by-gdp.png)](brazil) | **[Brazil's Economy](brazil)**<br>26 states and the Federal District, 2024. |
 
 ## How it is built
 
