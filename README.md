@@ -23,9 +23,9 @@ Looking for the interactive projects (scrollytelling, explorers, atlases)? They'
 
 ## #30DayMapChallenge
 
-My daily maps of Europe for the 2026 challenge, one clear finding per map. Code, data and methods live in [their own repo](https://github.com/iamjosepferrer/30daymapchallenge).
+29 maps of Europe in November 2026, one a day, each built around one finding. Every map comes with its code, data and method in [its own repo](https://github.com/iamjosepferrer/30daymapchallenge).
 
-[![My 2026 #30DayMapChallenge maps so far](assets/30daymapchallenge-2026.png)](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md)
+<a href="https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md"><img src="assets/30daymapchallenge-2026.png" width="640" alt="All 29 maps of my 2026 #30DayMapChallenge"></a>
 
 - [Day 1, Points](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-1-points): half of Europe's city dwellers live in just 80 urban areas
 - [Day 2, Lines](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-2-lines): Europe's biggest port is the nearest one for under 4% of city dwellers
@@ -40,6 +40,24 @@ My daily maps of Europe for the 2026 challenge, one clear finding per map. Code,
 - [Day 11, Senses, Sound](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-11-senses-sound): almost half of people in EU cities live with road noise louder than WHO advises
 - [Day 12, Power](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-12-power): the Netherlands has the most solar panels per person in the EU
 - [Day 13, Interactions](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-13-interactions): the 10 biggest Erasmus flows run between four countries
+- [Day 14, Borgesian map](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-14-borgesian-map): 22% of Europe's land drains into the Black Sea, more than into any other sea
+- [Day 15, Inside out](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-15-inside-out): the EU has more sea than land
+- [Day 16, Collaborative map](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-16-collaborative-map): more than 8 in 10 EU regions gained people through migration in 2024
+- [Day 17, Light & dark](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-17-light--dark): on the shortest day, the sun rises 51 minutes later in Madrid than in Warsaw
+- [Day 18, NULL](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-18-null): Norway, Austria and Switzerland each finished on zero points at Eurovision four times
+- [Day 19, Smell](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-19-smell): France, Italy, Spain and Greece make two thirds of the EU's 255 protected cheeses
+- [Day 20, Hexagons](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-20-hexagons): 1% of the EU's land holds 26% of its people
+- [Day 21, OpenStreetMap](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-21-openstreetmap): the Netherlands has about 1 km of cycle path for every km² of the country
+- [Day 22, Projections](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-22-projections): Finland looks twice as big as Spain on a web map, but it's a third smaller
+- [Day 23, Senses, Taste](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-23-senses-taste): where wine ends and beer begins, from 65,653 wineries and 21,801 breweries
+- [Day 24, Network](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-24-network): Europe drawn only by its 886,935 km of power lines
+- [Day 25, Is this a map?](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-25-is-this-a-map): Europe's 712 million people, drawn only as 132 lines
+- [Day 26, Water](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-26-water): Rome gets more rain than London, on far fewer days
+- [Day 27, New tool](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-27-new-tool): five countries make 62% of the GDP of 40 European countries
+- [Day 28, Senses, Feeling](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-28-senses-feeling): 80 million people in Europe now get a month of nights above 20°C
+- [Day 29, Raster](https://github.com/iamjosepferrer/30daymapchallenge/blob/main/2026/README.md#day-29-raster): Europe is 47% trees and only 1% built-up
+
+Day 30 was this look back. The card above is built by [`assets/make_30dmc_preview.py`](assets/make_30dmc_preview.py) from the challenge repo.
 
 ## Want one built on your data?
 
