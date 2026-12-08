@@ -248,7 +248,7 @@ P = dict(
     hero={"FR1": dict(name=30, value=56), "FRK": dict(name=17, value=30), "FRI": dict(name=15, value=24),
           "FRJ": dict(name=16, value=24), "FRL": dict(name=13, value=22)},
     inset=dict(INSET, title=(40, 586, "start"), note=(40, 980), note_size=21, note_leading=26, pack=OVERSEAS_LAND, outline=["FRY3"],
-               arrow="M44 954C24 900 40 860 90 840"),
+               arrow="M182 952C184 924 162 902 132 896"),
     band=dict(y=1126, x=44, accent=BLUE),
     footer_y=1162,
     extra=[overseas_labels],
