@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-The Netherlands' Economy, Sized by 2024 GDP, Not Land
+The Netherlands' Economy, Sized by 2025 GDP, Not Land
 Josep Ferrer, databites.tech
 
 Tiled map of the 12 provinces of the Netherlands (the European part of the country),
@@ -9,13 +9,15 @@ shows GDP, color shows GDP per person.
 
 Run:
     python make_map.py               # rebuilds netherlands-economy-by-gdp.png from the snapshot
-    python make_map.py --refresh     # downloads current Eurostat and IMF figures first
+    python make_map.py --refresh     # downloads current CBS, Eurostat and IMF figures first
 
 Data, committed so the published map stays reproducible:
-    data.csv       Eurostat GDP (nama_10r_2gdp), population (nama_10r_3popgdp), land area (reg_area3)
-    imf_2024.csv   IMF GDP by country in U.S. dollars (checks the comparisons)
+    data.csv       CBS regional accounts (table 85924NED, updated 4 December 2026): GDP and
+                   GDP per inhabitant by province, 2025 (preliminary); Eurostat land area (reg_area3)
+    imf_2025.csv   IMF GDP by country in U.S. dollars (checks the comparisons)
 """
 
+import json
 import sys
 from collections import Counter
 from pathlib import Path
@@ -26,25 +28,27 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import common  # noqa: E402
 
-YEAR = 2024
-USD_PER_EUR = 1.08238046875   # ECB reference rate, 2024 annual average
+YEAR = 2025
+USD_PER_EUR = 1.129983   # ECB reference rate, 2025 annual average
 DATA_CSV = HERE / "data.csv"
 IMF_CSV = HERE / f"imf_{YEAR}.csv"
 
-# NUTS 2 code -> (Natural Earth region in popgrid, name on the graphic, short label)
+CBS = "https://opendata.cbs.nl/ODataApi/odata/85924NED/TypedDataSet"
+
+# NUTS 2 code -> (Natural Earth region in popgrid, name on the graphic, short label, CBS province code)
 REGIONS = {
-    "NL11": ("Groningen", "Groningen", "Groningen"),
-    "NL12": ("Friesland", "Friesland", "Friesland"),
-    "NL13": ("Drenthe", "Drenthe", "Drenthe"),
-    "NL21": ("Overijssel", "Overijssel", "Overijssel"),
-    "NL22": ("Gelderland", "Gelderland", "Gelderland"),
-    "NL23": ("Flevoland", "Flevoland", "Flevoland"),
-    "NL32": ("Noord-Holland", "North Holland", "North Holland"),
-    "NL34": ("Zeeland", "Zeeland", "Zeeland"),
-    "NL35": ("Utrecht", "Utrecht", "Utrecht"),
-    "NL36": ("Zuid-Holland", "South Holland", "South Holland"),
-    "NL41": ("Noord-Brabant", "North Brabant", "North Brabant"),
-    "NL42": ("Limburg", "Limburg", "Limburg"),
+    "NL11": ("Groningen", "Groningen", "Groningen", "PV20"),
+    "NL12": ("Friesland", "Friesland", "Friesland", "PV21"),
+    "NL13": ("Drenthe", "Drenthe", "Drenthe", "PV22"),
+    "NL21": ("Overijssel", "Overijssel", "Overijssel", "PV23"),
+    "NL22": ("Gelderland", "Gelderland", "Gelderland", "PV25"),
+    "NL23": ("Flevoland", "Flevoland", "Flevoland", "PV24"),
+    "NL32": ("Noord-Holland", "North Holland", "North Holland", "PV27"),
+    "NL34": ("Zeeland", "Zeeland", "Zeeland", "PV29"),
+    "NL35": ("Utrecht", "Utrecht", "Utrecht", "PV26"),
+    "NL36": ("Zuid-Holland", "South Holland", "South Holland", "PV28"),
+    "NL41": ("Noord-Brabant", "North Brabant", "North Brabant", "PV30"),
+    "NL42": ("Limburg", "Limburg", "Limburg", "PV31"),
 }
 NORTH = ["NL11", "NL12", "NL13"]   # the three northern provinces
 
@@ -54,14 +58,17 @@ NORTH = ["NL11", "NL12", "NL13"]   # the three northern provinces
 def load_regions(refresh=False):
     """GDP in euros, population and land area for the 12 provinces."""
     if not DATA_CSV.exists() or refresh:
-        gdp, _ = common.eurostat("nama_10r_2gdp", unit="MIO_EUR", time=YEAR)
-        pop, _ = common.eurostat("nama_10r_3popgdp", unit="THS", time=YEAR)
+        url = (f"{CBS}?$filter=Perioden%20eq%20%27{YEAR}JJ00%27"
+               "&$select=RegioS,BbpMarktprijzen_1,BbpPerInwoner_2&$format=json")
+        rows = json.loads(common.fetch(f"cbs_85924NED_{YEAR}.json", url).read_text())["value"]
+        cbs = {row["RegioS"].strip(): row for row in rows}
         area, _ = common.eurostat("reg_area3", unit="KM2", landuse="L0008")
         rows = []
-        for code, (shape, name, label) in REGIONS.items():
+        for code, (shape, name, label, province) in REGIONS.items():
             land = [v for v in area[code].values() if v is not None][-1]
+            gdp, per_person = cbs[province]["BbpMarktprijzen_1"] * 1e6, cbs[province]["BbpPerInwoner_2"]
             rows.append(dict(code=code, shape=shape, name=name, label=label,
-                             gdp=round(gdp[code][str(YEAR)] * 1e6), pop=round(pop[code][str(YEAR)] * 1e3), land_km2=land))
+                             gdp=round(gdp), pop=round(gdp / per_person), land_km2=land))
         pd.DataFrame(rows).to_csv(DATA_CSV, index=False)
     table = pd.read_csv(DATA_CSV)
     table["gdp"] = table.gdp.astype(float)
@@ -168,9 +175,9 @@ def text_for(regions, F):
             dict(big=money1(lead.gdp), note=[f"{lead['name']} out-produces", f"the {F['beaten']} smallest provinces", "combined"], gap=200),
         ],
         footer=[
-            f"Source: Eurostat (GDP at current market prices, nama_10r_2gdp; average population, nama_10r_3popgdp; land area, reg_area3), {YEAR};",
-            f"IMF World Economic Outlook ({YEAR} GDP by country, converted at the ECB\u2019s {YEAR} average of ${USD_PER_EUR:.2f} per euro). Squares are whole-number shares",
-            f"(largest remainder method) of the GDP of the 12 provinces, {money1(F['total'])}. Extra-regional GDP and the Caribbean Netherlands are left out.",
+            f"Source: CBS regional accounts (GDP at market prices and GDP per inhabitant by province, {YEAR} preliminary, table 85924NED, December 2026); Eurostat (land",
+            f"area, reg_area3); IMF World Economic Outlook ({YEAR} GDP by country, converted at the ECB\u2019s {YEAR} average of ${USD_PER_EUR:.2f} per euro). Squares are whole-number",
+            f"shares (largest remainder method) of the GDP of the 12 provinces, {money1(F['total'])}. Extra-regional GDP and the Caribbean Netherlands are left out.",
         ],
     )
 

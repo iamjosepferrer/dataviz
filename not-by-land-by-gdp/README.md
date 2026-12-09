@@ -11,7 +11,7 @@ One spin-off uses the same grid for votes: [Spain's Congress](spain-seats) gives
 | [![Spain's Economy](spain/spain-economy-by-gdp.png)](spain) | **[Spain's Economy](spain)**<br>17 autonomous communities, Ceuta and Melilla, 2025. |
 | [![Spain's Congress](spain-seats/spain-seats-2026.png)](spain-seats) | **[Spain's Congress](spain-seats)**<br>52 constituencies, one square per seat, general election of 29 November 2026. |
 | [![Catalonia's Economy](catalonia/catalonia-economy-by-gdp.png)](catalonia) | **[Catalonia's Economy](catalonia)**<br>42 comarques and Aran, 2023. |
-| [![The Netherlands' Economy](netherlands/netherlands-economy-by-gdp.png)](netherlands) | **[The Netherlands' Economy](netherlands)**<br>12 provinces, 2024. |
+| [![The Netherlands' Economy](netherlands/netherlands-economy-by-gdp.png)](netherlands) | **[The Netherlands' Economy](netherlands)**<br>12 provinces, 2025. |
 | [![Mainland China's Economy](china/china-economy-by-gdp.png)](china) | **[Mainland China's Economy](china)**<br>31 provinces, 2024. |
 | [![Brazil's Economy](brazil/brazil-economy-by-gdp.png)](brazil) | **[Brazil's Economy](brazil)**<br>26 states and the Federal District, 2024. |
 | [![Germany's Economy](germany/germany-economy-by-gdp.png)](germany) | **[Germany's Economy](germany)**<br>16 states, 2025. |
