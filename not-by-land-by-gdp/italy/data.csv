@@ -1,0 +1,21 @@
+code,shape,name,label,gdp,pop,land_km2
+ITC4,Lombardia,Lombardy,Lombardy,504729960000,10022986,23047
+ITI4,Lazio,Lazio,Lazio,246486530000,5711962,16958
+ITH3,Veneto,Veneto,Veneto,201245730000,4852844,17348
+ITH5,Emilia-Romagna,Emilia-Romagna,Emilia-Romagna,198395230000,4456968,22150
+ITC1,Piemonte,Piedmont,Piedmont,164165060000,4251746,25151
+ITI1,Toscana,Tuscany,Tuscany,143563300000,3659123,22804
+ITF3,Campania,Campania,Campania,137510980000,5588122,13635
+ITG1,Sicily,Sicily,Sicily,112029680000,4792374,25702
+ITF4,Apulia,Apulia,Apulia,94507890000,3884028,19298
+ITH12,Trentino-Alto Adige,Trentino-Alto Adige,Trentino-A. A.,59135260000,1084477,13526
+ITC3,Liguria,Liguria,Liguria,58958930000,1509642,5408
+ITI3,Marche,Marche,Marche,50509690000,1481646,9327
+ITH4,Friuli-Venezia Giulia,Friuli-Venezia Giulia,Friuli-V. G.,46601880000,1193950,7571
+ITG2,Sardegna,Sardinia,Sardinia,43467530000,1566417,23894
+ITF1,Abruzzo,Abruzzo,Abruzzo,40760570000,1269344,10810
+ITF6,Calabria,Calabria,Calabria,40003450000,1836607,15179
+ITI2,Umbria,Umbria,Umbria,27673580000,852270,8306
+ITF5,Basilicata,Basilicata,Basilicata,15083470000,531618,10020
+ITF2,Molise,Molise,Molise,7986700000,288519,4444
+ITC2,Valle d'Aosta,Aosta Valley,Aosta Valley,5852160000,122704,3245

@@ -17,6 +17,9 @@ One spin-off uses the same grid for votes: [Spain's Congress](spain-seats) gives
 | [![Germany's Economy](germany/germany-economy-by-gdp.png)](germany) | **[Germany's Economy](germany)**<br>16 states, 2025. |
 | [![France's Economy](france/france-economy-by-gdp.png)](france) | **[France's Economy](france)**<br>13 regions in Europe and 5 overseas, 2024. |
 | [![Argentina's Economy](argentina/argentina-economy-by-gdp.png)](argentina) | **[Argentina's Economy](argentina)**<br>23 provinces and the City of Buenos Aires, 2024, from CEPAL's provincial estimates. |
+| [![The UK's Economy](uk/uk-economy-by-gdp.png)](uk) | **[The UK's Economy](uk)**<br>12 nations and regions, 2024. |
+| [![Italy's Economy](italy/italy-economy-by-gdp.png)](italy) | **[Italy's Economy](italy)**<br>20 regions, 2024. |
+| [![Portugal's Economy](portugal/portugal-economy-by-gdp.png)](portugal) | **[Portugal's Economy](portugal)**<br>9 regions, with the Azores and Madeira, 2024. |
 
 ## How it is built
 
