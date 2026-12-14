@@ -144,8 +144,8 @@ def line(x1, y1, x2, y2, colour, w=1, extra=""):
     return f'<path d="M{x1:.1f} {y1:.1f} L{x2:.1f} {y2:.1f}" stroke="{colour}" stroke-width="{w}" {extra}/>'
 
 
-def dot(x, y, r, fill):
-    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" stroke="{C["card"]}" stroke-width="2.5"/>'
+def dot(x, y, r, fill, ring=2.5):
+    return f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r}" fill="{fill}" stroke="{C["card"]}" stroke-width="{ring}"/>'
 
 
 def polyline(points, colour, w=4):
@@ -160,10 +160,10 @@ def band(top_points, bottom_points, colour=None, opacity=0.75):
     return f'<polygon points="{pts}" fill="{colour or C["ctxl"]}" opacity="{opacity}"/>'
 
 
-def note(lines, x, y, step=22, anchor="start"):
+def note(lines, x, y, step=22, anchor="start", size=18):
     """The one handwritten note per chart."""
     spans = "".join(f'<tspan x="{x:.1f}" dy="{step if k else 0}">{html.escape(l)}</tspan>' for k, l in enumerate(lines))
-    return (f'<text class="note" x="{x:.1f}" y="{y:.1f}" font-size="18" fill="{C["ink"]}" '
+    return (f'<text class="note" x="{x:.1f}" y="{y:.1f}" font-size="{size}" fill="{C["ink"]}" '
             f'text-anchor="{anchor}">{spans}</text>')
 
 
@@ -177,31 +177,35 @@ def arrow(start, control, end):
             f'stroke="{C["ink"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>')
 
 
-def header(headline_lines, dek):
-    """Headline (46/800, one entry per line), dek (22) and byline (18/600). Returns svg and the y below it."""
+def header(headline_lines, dek, size=46, dek_size=22, byline=True, byline_size=18):
+    """Headline (one entry per line), dek and, unless byline=False, the byline under it. Returns svg and the y below."""
     out, y = [], 80
     for words in headline_lines:
-        assert width(words, 46, 800) <= X1 - X0, f"Headline line too long: {words}"
-        out.append(text(flush(words, 46, 800), y, words, 46, 800))
-        y += 50
-    y -= 10
-    for words in wrap(dek, 22, X1 - X0):
-        out.append(text(flush(words, 22), y, words, 22, 400, C["ink2"]))
-        y += 28
-    y += 6
-    out.append(text(flush("C", 18, 600), y, BYLINE, 18, 600, C["ink2"]))
+        assert width(words, size, 800) <= X1 - X0, f"Headline line too long: {words}"
+        out.append(text(flush(words, size, 800), y, words, size, 800))
+        y += round(size * 1.09)
+    y += round(dek_size * 1.25) - round(size * 1.09) + 12
+    for words in wrap(dek, dek_size, X1 - X0):
+        out.append(text(flush(words, dek_size), y, words, dek_size, 400, C["ink2"]))
+        y += round(dek_size * 1.28)
+    if not byline:
+        return out, y - round(dek_size * 1.28) + 18
+    y += 6 + byline_size - 18
+    out.append(text(flush("C", byline_size, 600), y, BYLINE, byline_size, 600, C["ink2"]))
     return out, y + 18
 
 
-def footer(items, height):
+def footer(items, height, size=17, byline=None):
     """Method / Source notes at the bottom: a bold label, then text wrapped to the content width.
 
+    With `byline`, that text sits bottom right on the last line ("Chart: Josep Ferrer" on social cards).
     Returns svg and the y where the footer's first line starts.
     """
-    x, size, step = round(flush("M", 17, 700), 1), 17, 20
+    x, step = round(flush("M", size, 700), 1), round(size * 1.2)
+    full = (X1 - X0) - (width(byline, size, 600) + 32 if byline else 0)
     rows = []
     for label, body in items:
-        room = (X1 - X0) - width(label + " ", size, 700)
+        room = full - width(label + " ", size, 700)
         line_, lines = "", []
         for word in body.split(" "):
             candidate = f"{line_} {word}".strip()
@@ -209,13 +213,15 @@ def footer(items, height):
                 line_ = candidate
             else:
                 lines.append(line_)
-                line_, room = word, X1 - X0
+                line_, room = word, full
         lines.append(line_)
         for k, words in enumerate(lines):
             first = f'<tspan font-weight="700" fill="{C["ink2"]}">{html.escape(label)}</tspan> ' if k == 0 else ""
             rows.append(first + html.escape(words))
     y = height - 38 - step * (len(rows) - 1)
     out = [f'<text x="{x}" y="{y + k * step}" font-size="{size}" fill="{C["muted"]}">{r}</text>' for k, r in enumerate(rows)]
+    if byline:
+        out.append(text(X1, height - 38, byline, size, 600, C["ink2"], "end"))
     return out, y - size
 
 
