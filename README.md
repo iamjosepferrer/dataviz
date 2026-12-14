@@ -24,6 +24,17 @@ Looking for the interactive projects (scrollytelling, explorers, atlases)? They'
 | [![Portugal's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/portugal/portugal-economy-by-gdp.png)](not-by-land-by-gdp/portugal) | **[Portugal's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/portugal)**<br>Greater Lisbon makes 31% of Portugal's GDP on 1.5% of its land. |
 | [![The Price of AI](price-of-ai/price-of-ai.png)](price-of-ai) | **[The Price of AI](price-of-ai)**<br>GPT-4-level AI is nearly 700x cheaper, while the priciest flagships are only about 2x cheaper. |
 
+## Data stories
+
+One finding, one chart, in the style of the map challenge below. Code, data snapshot and method for each in [data-stories](data-stories).
+
+| | |
+|---|---|
+| [![Greeks work 48% more hours than Germans and produce 56% less per hour](data-stories/hours-vs-output/hours-vs-output.png)](data-stories/hours-vs-output) | **[Hours worked vs output per hour](data-stories/hours-vs-output)**<br>Greeks work 48% more hours than Germans and produce 56% less per hour. |
+| [![Young Croatians leave their parents' home 10 years later than young Finns](data-stories/age-leaving-home/age-leaving-home.png)](data-stories/age-leaving-home) | **[Age at leaving the parental home](data-stories/age-leaving-home)**<br>Young Croatians leave their parents' home 10 years later than young Finns. |
+| [![Since 2015, house prices in Portugal have risen 164% while pay rose 60%](data-stories/house-prices-vs-pay/house-prices-vs-pay.png)](data-stories/house-prices-vs-pay) | **[House prices vs pay](data-stories/house-prices-vs-pay)**<br>Since 2015, house prices in Portugal have risen 164% while pay rose 60%. |
+| [![The EU has had more deaths than births every year since 2012](data-stories/births-vs-deaths/births-vs-deaths.png)](data-stories/births-vs-deaths) | **[Births vs deaths in the EU](data-stories/births-vs-deaths)**<br>The EU has had more deaths than births every year since 2012. |
+
 ## #30DayMapChallenge
 
 29 maps of Europe in November 2026, one a day, each built around one finding. Every map comes with its code, data and method in [its own repo](https://github.com/iamjosepferrer/30daymapchallenge).
