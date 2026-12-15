@@ -1,6 +1,6 @@
-# Young Lithuanians now leave home 4 years earlier than in 2010
+# Since 2010, young Lithuanians leave home 4 years earlier and young Greeks 2.6 years later, while the EU average barely moved
 
-![Young Lithuanians now leave home 4 years earlier than in 2010](leaving-home-since-2010.png)
+![Since 2010, young Lithuanians leave home 4 years earlier and young Greeks 2.6 years later, while the EU average barely moved](leaving-home-since-2010.png)
 
 A follow-up to [age-leaving-home](../age-leaving-home): a slope chart of the estimated average age at which young people leave the parental household in 2010, 2017 and 2025, for the 27 EU countries and the EU as a whole.
 

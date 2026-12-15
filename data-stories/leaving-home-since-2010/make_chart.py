@@ -1,5 +1,5 @@
 """
-Young Lithuanians now leave home 4 years earlier than in 2010.
+Since 2010, young Lithuanians leave home 4 years earlier and young Greeks 2.6 years later, while the EU average barely moved.
 
 Follow-up to age-leaving-home: a slope chart of the estimated average age at which young people leave the
 parental household in 2010 (the first year with all 27 EU countries), 2017 (the midpoint) and 2025 (the latest).
@@ -42,6 +42,7 @@ def run(args):
         "All 27 EU countries and the EU average in every year shown": d[list(YEARS)].notna().all().all() and len(d) == 28,
         "Young Lithuanians now leave home 4 years earlier than in 2010": round(d.loc["LT", first] - d.loc["LT", last]) == 4,
         "Lithuania has the biggest drop": change.idxmin() == "LT",
+        "Young Greeks leave home 2.6 years later than in 2010": round(d.loc["EL", last] - d.loc["EL", first], 1) == 2.6,
         "The EU average barely moved (26.5 to 26.3)": (round(d.loc["EU27_2020", first], 1), round(d.loc["EU27_2020", last], 1)) == (26.5, 26.3),
         "In most eastern countries young people now leave earlier": (change[EAST] < 0).sum() > len(EAST) / 2,
         "in Greece and Spain later": (change[LATER] > 0).all(),
@@ -51,17 +52,19 @@ def run(args):
         "Lithuania was already falling, and Greece and Spain rising, before 2021": before_break["LT"] < 0 and (before_break[LATER] > 0).all(),
     })
 
-    svg, top = c.header(["Young Lithuanians now leave home", "4 years earlier than in 2010"],
-                        "Average age at leaving the parental home. The EU average barely moved. In most eastern "
-                        "countries young people now leave earlier, in Greece and Spain later.",
-                        size=44, dek_size=25, byline_size=21)
+    svg, top = c.header(["Since 2010, young Lithuanians leave home",
+                         "4 years earlier and young Greeks 2.6 years later,",
+                         "while the EU average barely moved"],
+                        "Average age at leaving the parental home, 2010 to 2025. In most eastern countries young "
+                        "people now leave earlier, in Greece and Spain later.",
+                        size=42, dek_size=25, byline_size=21)
     foot, ftop = c.footer([
         ("Method:", "Labour Force Survey estimate. Eurostat flags a break in 2021 for every country, when the survey "
                     "changed method. Lithuania was already falling, and Greece and Spain rising, before 2021."),
         ("Source:", "Eurostat (yth_demo_030), women and men together."),
     ], HEIGHT, size=21)
 
-    PL, PR = 300, 800
+    PL, PR = 190, 830  # wide: names only at the 2025 end, values alone at 2010
     PT, PB = top + 92, ftop - 48
     y0, y1 = 20, 32
     sx = lambda yr: PL + (yr - first) / (last - first) * (PR - PL)
@@ -71,7 +74,8 @@ def run(args):
         svg.append(c.line(sx(yr), PT - 14, sx(yr), PB, c.C["grid"], 1.5))
         svg.append(c.text(sx(yr), PT - 30, yr, 24, 800, c.C["ink"], "middle"))
     for v in range(20, 33, 2):
-        svg.append(c.text(c.X0 + 34, sy(v) + 8, v, 22, 400, c.C["ink2"], "end"))
+        svg.append(c.text(c.X0, sy(v) + 8, v, 22, 400, c.C["ink2"]))  # flush with the title, dek and footer
+    svg.append(c.text(c.X0, PT - 30, "Age", 22, 700, c.C["ink2"]))  # the unit, once, on the same left edge
 
     def path(k, colour, w):
         return c.polyline([(sx(yr), sy(d.loc[k, yr])) for yr in YEARS], colour, w)
@@ -87,7 +91,7 @@ def run(args):
         for yr in YEARS:
             svg.append(c.dot(sx(yr), sy(d.loc[k, yr]), 8, colour, ring=3))
 
-    # labels: values on the left, name and value on the right; nudge pairs that sit too close
+    # labels: the value alone at 2010, name and value at 2025; colour ties the two ends together
     def place(keys, year, gap=30):
         ys = {k: sy(d.loc[k, year]) for k in keys}
         order = sorted(keys, key=ys.get)
@@ -100,7 +104,7 @@ def run(args):
     left, right = place(focus, first, 28), place(focus, last, 28)
     for k in focus:
         ink = c.text_shade(colour_of[k])
-        svg.append(c.text(sx(first) - 18, left[k] + 8, f"{SHORT.get(k, NAMES[k])} {d.loc[k, first]:.1f}", 22, 700, ink, "end"))
+        svg.append(c.text(sx(first) - 18, left[k] + 8, f"{d.loc[k, first]:.1f}", 22, 700, ink, "end"))
         svg.append(c.text(sx(last) + 18, right[k] + 8, f"{SHORT.get(k, NAMES[k])} {d.loc[k, last]:.1f}", 22, 700, ink))
 
     # the one note, under the EU label: rises and falls cancel out in the EU average
