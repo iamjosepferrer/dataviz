@@ -135,6 +135,32 @@ def wrap(words, size, room, weight=400):
 
 # DRAWING
 
+def _luminance(colour):
+    r, g, b = (int(colour[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    f = lambda v: v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
+    return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+
+
+def contrast(a, b):
+    hi, lo = sorted([_luminance(a), _luminance(b)], reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def text_shade(colour, minimum=4.5):
+    """The same hue, mixed towards ink just enough for text to reach `minimum` contrast on the card.
+
+    Marks keep the token colour; only labels use this, since apricot and sage are too light for text.
+    """
+    ink = [int(C["ink"][i:i + 2], 16) for i in (1, 3, 5)]
+    base = [int(colour[i:i + 2], 16) for i in (1, 3, 5)]
+    for step in range(0, 101):
+        t = step / 100
+        mixed = "#" + "".join(f"{round(b + (k - b) * t):02X}" for b, k in zip(base, ink))
+        if contrast(mixed, C["card"]) >= minimum:
+            return mixed
+    return C["ink"]
+
+
 def text(x, y, words, size, weight=400, fill=None, anchor="start"):
     return (f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" font-weight="{weight}" fill="{fill or C["ink"]}" '
             f'text-anchor="{anchor}">{html.escape(str(words))}</text>')
