@@ -258,8 +258,9 @@ P = dict(
     map=dict(cell=CELL, x=MAP_X, y=MAP_Y),
     labels={
         "MEX": dict(rect=(-5, 2, 11, 2), n=11, v=14),             # a ring around Mexico City: label its north side
-        "SLP": dict(at=(5, 7), out=(X(6) + 6, Y(7) + 9)),
-        "HID": dict(at=(9, 4), out=(X(10) + 6, Y(4) + 9)),
+        # two thin states: one line each, along their widest row
+        "SLP": dict(rect=(-6, 9, 6, 1), one_line=True, n=8.5, v=10.5),
+        "HID": dict(rect=(2, 4, 6, 1), one_line=True),
     },
     hero={"CMX": dict(name=20, value=36), "NLE": dict(name=15, value=24), "JAL": dict(name=15, value=24)},
     # the land map sits in the empty north-east, well away from the GDP map
