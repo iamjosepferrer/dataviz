@@ -22,6 +22,8 @@ Looking for the interactive projects (scrollytelling, explorers, atlases)? They'
 | [![The UK's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/uk/uk-economy-by-gdp.png)](not-by-land-by-gdp/uk) | **[The UK's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/uk)**<br>London makes 23% of the UK's GDP on less than 1% of its land. |
 | [![Italy's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/italy/italy-economy-by-gdp.png)](not-by-land-by-gdp/italy) | **[Italy's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/italy)**<br>Lombardy produces more than the eight regions of the South combined. |
 | [![Portugal's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/portugal/portugal-economy-by-gdp.png)](not-by-land-by-gdp/portugal) | **[Portugal's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/portugal)**<br>Greater Lisbon makes 31% of Portugal's GDP on 1.5% of its land. |
+| [![Mexico's Economy, Sized by 2025 GDP, Not Land](not-by-land-by-gdp/mexico/mexico-economy-by-gdp.png)](not-by-land-by-gdp/mexico) | **[Mexico's Economy, Sized by 2025 GDP, Not Land](not-by-land-by-gdp/mexico)**<br>Mexico City makes 15% of Mexico's GDP on 0.1% of its land. |
+| [![Peru's Economy, Sized by 2025 GDP, Not Land](not-by-land-by-gdp/peru/peru-economy-by-gdp.png)](not-by-land-by-gdp/peru) | **[Peru's Economy, Sized by 2025 GDP, Not Land](not-by-land-by-gdp/peru)**<br>Lima and Callao make 45% of Peru's GDP on 2.7% of its land. |
 | [![The Price of AI](price-of-ai/price-of-ai.png)](price-of-ai) | **[The Price of AI](price-of-ai)**<br>GPT-4-level AI is nearly 700x cheaper, while the priciest flagships are only about 2x cheaper. |
 
 ## Data stories

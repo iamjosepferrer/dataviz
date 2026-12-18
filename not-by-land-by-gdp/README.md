@@ -20,6 +20,8 @@ One spin-off uses the same grid for votes: [Spain's Congress](spain-seats) gives
 | [![The UK's Economy](uk/uk-economy-by-gdp.png)](uk) | **[The UK's Economy](uk)**<br>12 nations and regions, 2024. |
 | [![Italy's Economy](italy/italy-economy-by-gdp.png)](italy) | **[Italy's Economy](italy)**<br>20 regions, 2024. |
 | [![Portugal's Economy](portugal/portugal-economy-by-gdp.png)](portugal) | **[Portugal's Economy](portugal)**<br>9 regions, with the Azores and Madeira, 2024. |
+| [![Mexico's Economy](mexico/mexico-economy-by-gdp.png)](mexico) | **[Mexico's Economy](mexico)**<br>31 states and Mexico City, 2025. |
+| [![Peru's Economy](peru/peru-economy-by-gdp.png)](peru) | **[Peru's Economy](peru)**<br>24 departments and Callao, 2025, from INEI's value added by department. |
 
 ## How it is built
 
