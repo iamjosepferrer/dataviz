@@ -152,7 +152,8 @@ def check_claims(regions, grids, F):
         "Moquegua prints as 3.7x the average": round(F["richest"].per_person / F["average"], 1) == 3.7,
         "colour scale: none below the low end": regions.per_person.min() >= PC_LOW,
         "colour scale: only Moquegua above the high end": F["second"].per_person <= PC_HIGH < F["richest"].per_person,
-        "the scale's middle is the average": abs(PC_MID - F["average"]) < 50,
+        "the average sits left of the scale's middle": PC_LOW < F["average"] < (PC_LOW + PC_HIGH) / 2,
+        "the average prints as €8.8K": round(F["average"] / 100) == 88,
     }
     common.check_claims(checks)
 
@@ -162,10 +163,11 @@ def check_claims(regions, grids, F):
 INK = "#2E1114"
 MUTED = "#6B5558"
 RED = "#B5121B"
-# Peru: gold below the national average, pale at it, the flag's red above it
+# Peru: a linear scale from €4K to €20K. Gold at the low end, pale at the real middle (€12K), the flag's
+# red at the high end. The national average is marked where it falls, left of the middle.
 RAMP = ["#7A5A12", "#C99A2E", "#F0D690", "#F4EEE6", "#EFA39D", "#D2232A", "#8C0F17"]
-PC_LOW, PC_MID, PC_HIGH = 4_000, 8_810, 20_000
-S = common.Style(INK, MUTED, RAMP, PC_LOW, PC_HIGH, mid=PC_MID, currency="€")
+PC_LOW, PC_HIGH = 4_000, 20_000
+S = common.Style(INK, MUTED, RAMP, PC_LOW, PC_HIGH, currency="€")
 
 
 def text_for(regions, F):
@@ -253,7 +255,7 @@ P = dict(
     labels={
         # The thin eastern edge: names to the right of the map
         "LOR": dict(at=(8, 25), out=(X(9) + 6, Y(25) + 9)),
-        "UCA": dict(at=(17, 7), out=(X(18) + 6, Y(7) + 9)),
+        "UCA": dict(at=(16, 7), out=(X(18) + 6, Y(7) + 9)),
         "MDD": dict(at=(19, -1), out=(X(20) + 6, Y(-1) + 9)),
         "PUN": dict(at=(19, -6), out=(X(20) + 6, Y(-6) + 9)),
         # Two one-square-wide strips between Lima and Cusco: names on Lima's side
