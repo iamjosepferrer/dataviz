@@ -24,6 +24,8 @@ Looking for the interactive projects (scrollytelling, explorers, atlases)? They'
 | [![Portugal's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/portugal/portugal-economy-by-gdp.png)](not-by-land-by-gdp/portugal) | **[Portugal's Economy, Sized by 2024 GDP, Not Land](not-by-land-by-gdp/portugal)**<br>Greater Lisbon makes 31% of Portugal's GDP on 1.5% of its land. |
 | [![Mexico's Economy, Sized by 2025 GDP, Not Land](not-by-land-by-gdp/mexico/mexico-economy-by-gdp.png)](not-by-land-by-gdp/mexico) | **[Mexico's Economy, Sized by 2025 GDP, Not Land](not-by-land-by-gdp/mexico)**<br>Mexico City makes 15% of Mexico's GDP on 0.1% of its land. |
 | [![Peru's Economy, Sized by 2025 GDP, Not Land](not-by-land-by-gdp/peru/peru-economy-by-gdp.png)](not-by-land-by-gdp/peru) | **[Peru's Economy, Sized by 2025 GDP, Not Land](not-by-land-by-gdp/peru)**<br>Lima and Callao make 45% of Peru's GDP on 2.7% of its land. |
+| [![Colombia's Economy, Sized by 2025 GDP, Not Land](not-by-land-by-gdp/colombia/colombia-economy-by-gdp.png)](not-by-land-by-gdp/colombia) | **[Colombia's Economy, Sized by 2025 GDP, Not Land](not-by-land-by-gdp/colombia)**<br>Bogotá makes 25% of Colombia's GDP on under 0.2% of its land. |
+| [![Chile's Economy, Sized by 2025 GDP, Not Land](not-by-land-by-gdp/chile/chile-economy-by-gdp.png)](not-by-land-by-gdp/chile) | **[Chile's Economy, Sized by 2025 GDP, Not Land](not-by-land-by-gdp/chile)**<br>The Santiago Metropolitan region makes 42% of Chile's GDP on 2% of its land. |
 | [![The Price of AI](price-of-ai/price-of-ai.png)](price-of-ai) | **[The Price of AI](price-of-ai)**<br>GPT-4-level AI is nearly 700x cheaper, while the priciest flagships are only about 2x cheaper. |
 
 ## Data stories
