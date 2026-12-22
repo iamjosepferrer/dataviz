@@ -1,6 +1,6 @@
-# Since 2015, house prices in Portugal have risen 164% while pay rose 60%
+# House prices in Portugal have risen 164% while pay rose 60% since 2015
 
-![Since 2015, house prices in Portugal have risen 164% while pay rose 60%](house-prices-vs-pay.png)
+![House prices in Portugal have risen 164% while pay rose 60% since 2015](house-prices-vs-pay.png)
 
 Small multiples for six euro countries from 2015 to 2025: the house price index against pay per employee, both indexed to 2015 = 100. The shaded gap is how far prices ran ahead of pay. Italy is the exception, where pay kept up.
 
